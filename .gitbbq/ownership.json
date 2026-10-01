@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "files": {
+    ".agents/mattpocock/DEPENDENCY.yaml": "bac0b410b6e629d011f03b4d03df10ad5daca1b5e57c98ab5a2c147d429ea1fa",
+    ".agents/skills/githabits/SKILL.md": "85f491fd358075a58696c9ba91f6804b29b421af01cadf9848f70480230908c5",
+    ".agents/skills/go/SKILL.md": "2cee8aafa54a65034e55b303079ac1379d1b9a482ef0a7d3dfff8968a39814a6",
+    ".agents/skills/rust/SKILL.md": "51c0d33dd4119d99fe8d59e9473c8e9693d06baa1aec5ef78090e4673df719c2",
+    ".gitbbq-manifest.yaml": "a83a7ab49459e9914b141841481c490528b1f7fdc9b8fb6d58ae88afc6f95b7d",
+    ".gitbbq/.gitignore": "bea45574d15b3fc3d5218fd2dad6e66bdb9fba6b57867ede863383ec55219ebe",
+    ".gitbbq/hooks.json": "602df880af8a1daa40beb0b19586bf3c2423c6db52c825316218be8ef5059f17",
+    ".gitbbq/session.json": "30876867f29370292619855cc4d5ae2fc58a6563ec8f64cc625068b24a909074",
+    ".githabits.yaml": "579e37e7f2183791eebc31d56d0bd62cf5a076af12175ebd183c590f61a8df2d",
+    "AGENTS.md": "74db8dce1dc04ee060d41665c09890935e9f4960cce6ab78779bdaf84d2b1411",
+    "CONTEXT-MAP.md": "a3db2d4a98382b184fed7c5f4a5ba1eec9ed9a8f55f2b762f6996bc92c73a7ac",
+    "CONTEXT.md": "33cdd6546f72a11a06ded497785f7b7550d45072da3aa0b170b46079a5c6cc39",
+    "architecture-contract.yaml": "e173c8c5206cb04065049c607e119932bc2846274722aa5f97006f9ce843878d",
+    "docs/adr/0001-keep-the-distributable-package-separate-from-repository-governance.md": "fdeb48d388b4cce53c4be8dbf140b120f21604024e8867e60a8bb979bc9b47b6",
+    "docs/adr/0002-use-a-skills-first-plugin-boundary-for-v1.md": "3bbca398e948ac43cb9b6f8d4a792d3ad480d1db1790e56f0f53644aace9cdc3",
+    "docs/adr/0003-detect-language-profiles-then-require-confirmation-before-source-writes.md": "24c323a2127777b495b69a0ac8db9d1e004c779196aa53a681ce3fb83d8d7f88",
+    "docs/adr/0004-treat-publication-and-homepage-metadata-as-separate-approvals.md": "643ca048b1862e326e3bfdedd3b214a0d925a749cd3d1057b58f0e0ee51ef80f",
+    "docs/adr/index.json": "c399b98d9f65d0bd3d0661be1cc366312edc07bf7461d74409b5576d45d563ba",
+    "implementation-plan.md": "bb587fc313e674334f7e5cb77aa74b38fd1c8bcf7d32f671aab5501876f78b58"
+  }
+}

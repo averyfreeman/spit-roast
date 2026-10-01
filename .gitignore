@@ -1,0 +1,20 @@
+# Earlier analysis reports belong to the research checkout, not this plugin.
+/market-analysis.md
+/repository-lessons-analysis.md
+
+# Local and generated files.
+.DS_Store
+.env
+.env.*
+node_modules/
+.astro/
+dist/
+build/
+coverage/
+*.tgz
+*.zip
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.scannerwork/
+

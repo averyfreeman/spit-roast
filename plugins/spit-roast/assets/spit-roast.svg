@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Spit-roasted source code</title>
+  <desc id="desc">A warm orange flame behind a charcoal document and skewer.</desc>
+  <defs>
+    <linearGradient id="flame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F97316"/>
+      <stop offset="1" stop-color="#DC2626"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7ED"/>
+      <stop offset="1" stop-color="#FED7AA"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#292524"/>
+  <path d="M128 34c-28 31-49 56-49 91 0 34 22 59 49 59s49-25 49-59c0-21-10-42-29-62 1 24-10 36-22 44 4-25-2-47-7-73Z" fill="url(#flame)"/>
+  <path d="M128 92c-13 17-24 30-24 49 0 17 11 29 24 29s24-12 24-29c0-11-5-22-14-32 0 11-5 17-11 21 2-13 1-25 1-38Z" fill="#FDE68A"/>
+  <rect x="64" y="72" width="128" height="126" rx="14" fill="url(#paper)" stroke="#FB923C" stroke-width="6"/>
+  <path d="M92 108h72M92 132h48M92 156h61" stroke="#9A3412" stroke-width="10" stroke-linecap="round"/>
+  <path d="M35 210h186" stroke="#FDE68A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M48 210 207 49" stroke="#F8FAFC" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="211" cy="45" r="12" fill="#F8FAFC"/>
+</svg>

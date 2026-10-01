@@ -1,0 +1,47 @@
+{
+  "name": "spit-roast",
+  "version": "0.1.0",
+  "description": "Season source code with language-aware documentation and a GitHub Pages-ready site.",
+  "author": {
+    "name": "Avery Freeman",
+    "url": "https://github.com/averyfreeman"
+  },
+  "homepage": "https://github.com/averyfreeman/codex-spit-roast-plugin",
+  "repository": "https://github.com/averyfreeman/codex-spit-roast-plugin",
+  "license": "MIT",
+  "keywords": [
+    "documentation",
+    "docstrings",
+    "github-pages",
+    "asciinema",
+    "astro",
+    "starlight",
+    "rust",
+    "go"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Spit-roasted source code",
+    "shortDescription": "Turn source into readable docs",
+    "longDescription": "Season a repository with language-aware docstrings, a friendly documentation site, deterministic terminal demos, and a reviewable GitHub Pages path. Spit-roast starts with a read-only discovery pass, asks before source writes, and keeps the repository website link separate from Pages deployment.",
+    "developerName": "Avery Freeman",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read repositories",
+      "Write documentation changes",
+      "Build documentation sites",
+      "Prepare GitHub Pages releases"
+    ],
+    "websiteURL": "https://github.com/averyfreeman/codex-spit-roast-plugin",
+    "privacyPolicyURL": "https://github.com/averyfreeman/codex-spit-roast-plugin/blob/main/docs/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/averyfreeman/codex-spit-roast-plugin/blob/main/docs/TERMS.md",
+    "defaultPrompt": [
+      "Spit-roast this repository into clearer docs and a Pages site.",
+      "Discover languages and propose docstring improvements without writing.",
+      "Prepare a deterministic terminal demo and Pages publishing path."
+    ],
+    "brandColor": "#F97316",
+    "composerIcon": "./assets/spit-roast.svg",
+    "logo": "./assets/spit-roast.svg"
+  }
+}

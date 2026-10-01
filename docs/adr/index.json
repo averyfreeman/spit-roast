@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-10-01T01:33:34.767636Z",
+  "decision_count": 4,
+  "decisions": [
+    {
+      "number": 1,
+      "title": "Keep the distributable package separate from repository governance",
+      "status": "accepted",
+      "filename": "0001-keep-the-distributable-package-separate-from-repository-governance.md",
+      "path": "/Users/avery/build/low-level-tools/codex-spit-roast-plugin/docs/adr/0001-keep-the-distributable-package-separate-from-repository-governance.md",
+      "body": "---\nstatus: accepted\n---\n\n# Keep the distributable package separate from repository governance\n\nThe project needs a public-ready plugin package and a repository that can carry Git BBQ context, ADRs, validation projections, and local evaluation files. Mixing those concerns would make the package harder to review and could accidentally ship private working context. We decided: Keep the distributable plugin at plugins/spit-roast/. Keep Git BBQ governance, ADRs, projections, and release policy at the repository root. Do not copy the earlier market-analysis.md or repository-lessons-analysis.md reports into the package or repository. The reason is: A small package boundary makes marketplace inspection predictable while preserving the working repository's useful engineering history. The two report names are ignored defensively in case they are copied into the checkout later.\n"
+    },
+    {
+      "number": 2,
+      "title": "Use a skills-first plugin boundary for v1",
+      "status": "accepted",
+      "filename": "0002-use-a-skills-first-plugin-boundary-for-v1.md",
+      "path": "/Users/avery/build/low-level-tools/codex-spit-roast-plugin/docs/adr/0002-use-a-skills-first-plugin-boundary-for-v1.md",
+      "body": "---\nstatus: accepted\n---\n\n# Use a skills-first plugin boundary for v1\n\nThe first release needs a portable end-to-end workflow but does not need a hosted service, bundled app reference, or lifecycle hook. Public plugin submission currently has additional constraints around those extensions. We decided: Ship related skills for discovery, language confirmation, docstring seasoning, documentation splaying, terminal demos, GitHub Pages publishing, homepage metadata, browser verification, and Git BBQ integration. Do not ship an MCP server, app reference, or lifecycle hook in v1. The reason is: Skills keep the workflow composable and portable across hosts. Optional browser tooling remains a verification step rather than a hard dependency, and the package can be evaluated locally before any public submission.\n"
+    },
+    {
+      "number": 3,
+      "title": "Detect language profiles, then require confirmation before source writes",
+      "status": "accepted",
+      "filename": "0003-detect-language-profiles-then-require-confirmation-before-source-writes.md",
+      "path": "/Users/avery/build/low-level-tools/codex-spit-roast-plugin/docs/adr/0003-detect-language-profiles-then-require-confirmation-before-source-writes.md",
+      "body": "---\nstatus: accepted\n---\n\n# Detect language profiles, then require confirmation before source writes\n\nRepositories can contain multiple languages, generated code, vendor trees, and misleading build artifacts. Automatic detection is useful for discovery but should not silently decide which source files are edited. We decided: Run a read-only evidence pass over manifests, extensions, build files, repository structure, and generated/vendor markers. Report candidates, roots, evidence, confidence, and exclusions. Start with Rust and Go profiles, then ask the user to confirm or override the selected profiles before any docstring mutation. The reason is: This combines the convenience of detection with an explicit safety boundary. Unsupported or low-confidence repositories can still receive a useful report without receiving speculative edits.\n"
+    },
+    {
+      "number": 4,
+      "title": "Treat publication and homepage metadata as separate approvals",
+      "status": "accepted",
+      "filename": "0004-treat-publication-and-homepage-metadata-as-separate-approvals.md",
+      "path": "/Users/avery/build/low-level-tools/codex-spit-roast-plugin/docs/adr/0004-treat-publication-and-homepage-metadata-as-separate-approvals.md",
+      "body": "---\nstatus: accepted\n---\n\n# Treat publication and homepage metadata as separate approvals\n\nGitHub Pages deployment publishes a site artifact, while the website shown on a repository explorer page is repository homepage metadata. They have different APIs, risks, and rollback paths. We decided: Build and validate the documentation site before Pages deployment. Treat workflow changes, Pages publication, branch/PR operations, and the repository homepage field as distinct operations. Request explicit confirmation for homepage metadata changes and honor Git BBQ's host approval gates for remote and push actions. The reason is: Separating the operations prevents a successful Pages deployment from being mistaken for a homepage update and keeps external mutations reviewable. A failed browser check or homepage update must not erase a valid docstring or site build.\n"
+    }
+  ]
+}

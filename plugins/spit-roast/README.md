@@ -1,0 +1,24 @@
+# Spit-roasted source code
+
+Spit-roast helps a coding agent make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then reaches for the tongs.
+
+## What is included
+
+- Read-only repository and language discovery.
+- Rust and Go confirmation profiles, with room for later languages.
+- Reviewable, idiomatic docstring changes that avoid generated and vendored code.
+- Astro/Starlight-style documentation-site guidance with a custom landing page and useful navigation.
+- Deterministic terminal demonstrations using self-hosted `.cast` recordings and PNG posters.
+- GitHub Pages build, artifact, and deployment guidance.
+- A separate confirmation step for the GitHub repository homepage field.
+- Optional responsive browser verification that reports limitations without blocking the core work.
+- Optional Git BBQ context and release-policy integration.
+
+## What is intentionally not included
+
+Version 0.1.0 does not bundle an MCP server, app reference, or lifecycle hook. The plugin can still use host-provided browser and GitHub capabilities when they are available, but those capabilities are not silently assumed.
+
+## A safe default
+
+Ask for discovery first when the repository is unfamiliar. A good first prompt is: “Discover this repository’s language profiles and propose a docstring and documentation-site plan without changing files.” Once the profile is confirmed, the rest of the workflow can be staged as small, inspectable pieces.
+
