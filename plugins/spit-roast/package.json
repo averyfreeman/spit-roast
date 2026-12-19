@@ -1,0 +1,30 @@
+{
+  "name": "spit-roast",
+  "version": "0.2.0",
+  "description": "Spit-Roasted Project Documentation: language-aware docstrings, Starlight docs sites, deterministic terminal demos, and GitHub Pages publishing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Avery Freeman",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/averyfreeman/spit-roast.git"
+  },
+  "homepage": "https://github.com/averyfreeman/spit-roast#readme",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "hermes-plugin",
+    "agent-plugins",
+    "documentation",
+    "docstrings",
+    "github-pages",
+    "starlight"
+  ],
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*"
+  },
+  "pi": {
+    "skills": ["./skills"],
+    "extensions": ["./extensions/spit-roast-pi.ts"]
+  }
+}

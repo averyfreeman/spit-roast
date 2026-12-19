@@ -1,6 +1,6 @@
-# Spit-roasted source code
+# Spit-Roasted Project Documentation (`spit-roast`)
 
-Spit-roast helps a coding agent make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then reaches for the tongs.
+Spit-Roasted Project Documentation (`v0.2.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then reaches for the tongs.
 
 ## What is included
 

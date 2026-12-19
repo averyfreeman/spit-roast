@@ -1,6 +1,15 @@
-# Spit-roasted source code
+# Spit-Roasted Project Documentation (`spit-roast`)
 
-Spit-roasted source code (or just `@spit-roast`) is a skills-first OpenAI plugin for turning a whole repository into a friendlier meal: clearer language-specific docstrings, a polished documentation site, reproducible terminal demos, and a reviewable GitHub Pages path.
+Spit-Roasted Project Documentation (`spit-roast`, `v0.2.0`) is a skills-first, multi-harness plugin for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**. It turns a repository into a friendlier meal: clearer language-specific docstrings, a polished Astro/Starlight documentation site, reproducible terminal demos, and a reviewable GitHub Pages path.
+
+## Supported Harnesses
+
+| Priority | Harness | Installation |
+| :--- | :--- | :--- |
+| **1** | **Hermes Agent** | Symlink `~/.hermes/plugins/spit-roast -> $HOME/.agents/plugins/spit-roast/plugins/spit-roast` and run `hermes plugins enable spit-roast` |
+| **2** | **Pi Coder (`pi`)** | `pi install $HOME/.agents/plugins/spit-roast/plugins/spit-roast` (loads all 10 skills + `/spit-roast-info` extension shim) |
+| **3** | **Codex CLI (`codex`)** | Register via [Governor](https://github.com/averyfreeman/plugin-governor) or `codex plugin marketplace add` |
+| **4** | **Antigravity CLI (`agy`) & IDE** | Symlink `~/.gemini/config/plugins/spit-roast -> $HOME/.agents/plugins/spit-roast/plugins/spit-roast` and run `agy plugin enable spit-roast` |
 
 The first release is deliberately portable. It ships related skills and no bundled MCP server, app reference, or lifecycle hook. That keeps the plugin useful in a plain coding-agent session and leaves room for a future hosted surface if real usage earns one.
 
@@ -32,5 +41,7 @@ The two earlier analysis reports are intentionally not copied here. Their filena
 
 Use the plugin validator against `plugins/spit-roast/`, validate the root and Codex manifests as JSON, run Git BBQ assessment and validation, scan the package for secrets, and inspect the final package for accidental app, MCP, hook, placeholder, or generated-site files before a release tag.
 
-The initial release target is `v0.1.0`. Remote creation and pushes remain approval-gated even though the repository policy enables those actions.
+## License & Attribution
+
+Released under the [MIT License](LICENSE) (Copyright (c) 2026 Avery Freeman). See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT attributions.
 
