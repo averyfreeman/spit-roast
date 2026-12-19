@@ -1,5 +1,7 @@
 # Spit-Roasted Project Documentation (`spit-roast`)
 
+![Spit-Roasted Project Documentation hero](assets/hero.png)
+
 Spit-Roasted Project Documentation (`spit-roast`, `v0.2.0`) is a skills-first, multi-harness plugin for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**. It turns a repository into a friendlier meal: clearer language-specific docstrings, a polished Astro/Starlight documentation site, reproducible terminal demos, and a reviewable GitHub Pages path.
 
 ## Supported Harnesses
