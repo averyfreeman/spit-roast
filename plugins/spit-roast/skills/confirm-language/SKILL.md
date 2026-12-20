@@ -30,5 +30,5 @@ Place documentation immediately above exported packages, types, functions, metho
 
 ## Confirmation record
 
-Before handing off to docstring seasoning, summarize the approved profile, write roots, exclusions, validation commands, and unresolved questions. If any of those are ambiguous, ask instead of widening the mutation.
+Before handing off to `add-docstrings`, summarize the approved profile, write roots, exclusions, validation commands, and unresolved questions. If any of those are ambiguous, ask instead of widening the mutation.
 

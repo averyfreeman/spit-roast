@@ -1,13 +1,15 @@
 ---
-name: season-docstrings
+name: add-docstrings
 description: Add or improve idiomatic Rust and Go documentation in a confirmed scope while preserving handwritten prose and producing a reviewable diff.
 ---
 
-# Season docstrings
+# Add docstrings
 
-Use this skill only after the user has confirmed a language profile and write scope. The goal is useful documentation, not comment-shaped confetti.
+Use this skill only after the user confirms a language profile and write scope. The goal is useful documentation, not comment noise.
 
 ## Before writing
+
+If `docs/blueprints/README.md` exists, read it first to choose the first public surfaces. If it is missing, continue with language discovery and available repository context. Do not require spec-bbq files, ADRs, CONTEXT.md, or any Git BBQ file.
 
 Record the starting state and inspect existing comments, public symbols, tests, examples, README terminology, and error paths. Prefer public API coverage first. Do not overwrite meaningful prose merely to make wording uniform. Do not generate claims about performance, safety, panics, error values, thread safety, or compatibility unless the repository supports them.
 
@@ -30,5 +32,5 @@ After writing:
 4. Re-run the relevant tests or documentation checks that are available.
 5. Report checks that were skipped, failed, or unavailable; never label unrun checks as passed.
 
-If the source is too ambiguous to document honestly, leave it unchanged and report the question. A partial, trustworthy seasoning pass beats a confidently wrong one.
+If the source is too ambiguous to document honestly, leave it unchanged and report the question. A partial, trustworthy pass beats a confidently wrong one.
 

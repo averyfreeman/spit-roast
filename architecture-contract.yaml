@@ -1,7 +1,7 @@
 schema_version: 1.0.0
 revision: 1
-scope: codex-spit-roast-plugin
-problem: A portable OpenAI plugin that seasons source code with language-specific docstrings and serves the result through GitHub Pages.
+scope: spit-roast
+problem: A portable plugin that adds source-level docstrings and serves the result through a documentation site and GitHub Pages.
 languages:
     - go
     - rust
@@ -10,3 +10,4 @@ adr_files:
     - docs/adr/0002-use-a-skills-first-plugin-boundary-for-v1.md
     - docs/adr/0003-detect-language-profiles-then-require-confirmation-before-source-writes.md
     - docs/adr/0004-treat-publication-and-homepage-metadata-as-separate-approvals.md
+    - docs/adr/0005-docstring-first-boundary-and-minimal-context.md

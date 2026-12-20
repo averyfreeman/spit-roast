@@ -1,7 +1,7 @@
 {
   "name": "spit-roast",
-  "version": "0.2.0",
-  "description": "Spit-Roasted Project Documentation: language-aware docstrings, Starlight docs sites, deterministic terminal demos, and GitHub Pages publishing.",
+  "version": "0.3.0",
+  "description": "Spit-Roasted Project Documentation: source-level docstrings, Starlight docs sites, deterministic terminal demos, and GitHub Pages publishing.",
   "type": "module",
   "license": "MIT",
   "author": "Avery Freeman",

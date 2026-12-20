@@ -1,9 +1,9 @@
 ---
-name: terminal-demos
+name: record-demos
 description: Capture deterministic terminal demonstrations as self-hosted asciinema .cast recordings with PNG posters or stills, using GIFs only when a static preview truly needs one.
 ---
 
-# Serve terminal demos
+# Record demos
 
 Use this skill when a terminal walkthrough would teach a repository's workflow better than more prose. A demo is a teaching asset, not a smoke alarm with a camera pointed at it.
 

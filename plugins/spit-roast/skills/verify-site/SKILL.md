@@ -1,9 +1,9 @@
 ---
-name: verify-web
+name: verify-site
 description: Optionally verify a generated or published documentation site in an available browser, including responsive layout, navigation, accessibility, and media links.
 ---
 
-# Verify the site in a browser
+# Verify the site
 
 Use this skill after a local preview or Pages deployment when a host browser or browser automation tool is available. This plugin does not bundle a browser MCP server; use only the capabilities the host already provides.
 

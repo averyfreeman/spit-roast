@@ -1,9 +1,9 @@
 ---
-name: publish-github-pages
+name: publish-pages
 description: Build, validate, and prepare or publish a documentation site through GitHub Pages with an explicit artifact and deployment status.
 ---
 
-# Publish through GitHub Pages
+# Publish pages
 
 Use this skill after the site has a known source root and a successful local build. Pages publication is an external release operation, not a side effect of generating Markdown.
 
@@ -20,10 +20,9 @@ Treat these as distinct steps with distinct status:
 - site generation and local build;
 - workflow creation or update;
 - Pages artifact publication;
-- deployment completion and URL verification;
-- repository homepage metadata update.
+- deployment completion and URL verification.
 
-Do not report a repository website link change merely because a Pages deployment succeeded. Hand the homepage operation to the dedicated skill and request its own confirmation.
+Do not report a repository website link change merely because a Pages deployment succeeded. Homepage metadata is outside this plugin.
 
 ## Failure handling
 

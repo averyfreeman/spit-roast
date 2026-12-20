@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spit-roast",
-  "version": "0.2.0",
-  "description": "Spit-Roasted Project Documentation: season source code with language-aware docs and a GitHub Pages-ready site.",
+  "version": "0.3.0",
+  "description": "Spit-Roasted Project Documentation: add source-level docstrings and build a GitHub Pages-ready site.",
   "logo": "assets/spit-roast.svg",
   "author": {
     "name": "Avery Freeman",
@@ -26,7 +26,7 @@
       "interface": {
         "displayName": "Spit-Roasted Project Documentation",
         "shortDescription": "Turn source into readable docs",
-        "longDescription": "Season a repository with language-aware docstrings, a friendly documentation site, deterministic terminal demos, and a reviewable GitHub Pages path. Spit-roast starts with a read-only discovery pass, asks before source writes, and keeps the repository website link separate from Pages deployment.",
+        "longDescription": "Add language-aware docstrings to a repository, then build a documentation site, deterministic terminal demos, and a reviewable GitHub Pages path. Spit-roast starts with a read-only discovery pass, asks before source writes, and keeps context reads optional.",
         "developerName": "Avery Freeman",
         "category": "Developer Tools",
         "capabilities": [

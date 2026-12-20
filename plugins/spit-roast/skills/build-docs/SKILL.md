@@ -1,9 +1,9 @@
 ---
-name: splay-documentation
+name: build-docs
 description: Create or improve an Astro/Starlight-style documentation site with a custom landing page, practical navigation, generated references, and a configurable GitHub Pages base path.
 ---
 
-# Splay the documentation
+# Build docs
 
 Use this skill when the user asks for a documentation site or wants source documentation presented as a polished, navigable project home. Keep site generation separate from docstring edits and separate again from Pages deployment.
 
