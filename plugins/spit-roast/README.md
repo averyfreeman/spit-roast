@@ -1,6 +1,6 @@
 # Spit-Roasted Project Documentation (`spit-roast`)
 
-Spit-Roasted Project Documentation (`v0.3.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then adds source docstrings.
+Spit-Roasted Project Documentation (`v0.3.1`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then adds source docstrings.
 
 ## What is included
 
@@ -16,7 +16,7 @@ Spit-Roasted Project Documentation (`v0.3.0`) helps coding agents (**Hermes Agen
 
 ## What is intentionally not included
 
-Version 0.3.0 does not bundle an MCP server, app reference, or lifecycle hook. The plugin can still use host-provided browser and GitHub capabilities when they are available, but those capabilities are not silently assumed.
+Version 0.3.1 does not bundle an MCP server, app reference, or lifecycle hook. The plugin can still use host-provided browser and GitHub capabilities when they are available, but those capabilities are not silently assumed.
 
 ## A safe default
 

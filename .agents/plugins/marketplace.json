@@ -1,7 +1,7 @@
 {
-  "name": "codex-spit-roast-local",
+  "name": "spit-roast-local",
   "interface": {
-    "displayName": "Codex Spit Roast Local"
+    "displayName": "Spit Roast Local"
   },
   "plugins": [
     {

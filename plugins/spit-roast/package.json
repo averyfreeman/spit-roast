@@ -1,6 +1,6 @@
 {
   "name": "spit-roast",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Spit-Roasted Project Documentation: source-level docstrings, Starlight docs sites, deterministic terminal demos, and GitHub Pages publishing.",
   "type": "module",
   "license": "MIT",

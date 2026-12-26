@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spit-roast",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Spit-Roasted Project Documentation: add source-level docstrings and build a GitHub Pages-ready site.",
   "logo": "assets/spit-roast.svg",
   "author": {

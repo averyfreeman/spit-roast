@@ -1,6 +1,6 @@
 {
   "name": "spit-roast",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Spit-Roasted Project Documentation: add source-level docstrings and build a GitHub Pages-ready site.",
   "author": {
     "name": "Avery Freeman",
