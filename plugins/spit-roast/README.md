@@ -2,6 +2,8 @@
 
 Spit-Roasted Project Documentation (`v0.4.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) turn polyglot repositories into readable source docstrings, navigable documentation sites, and deterministic terminal demos. It starts with a read-only discovery pass, confirms the active language profile(s) before writing, and loads internal workflow stages on demand.
 
+Full guides and generated references live at **[averyfreeman.github.io/spit-roast](https://averyfreeman.github.io/spit-roast/)**.
+
 ## User-facing skills
 
 - **`spit-roast`** — End-to-end documentation workflow (discovery -> confirmation/extension -> optional blueprint -> docstrings -> docs site -> demos -> Pages -> browser verification).
