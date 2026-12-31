@@ -2,7 +2,7 @@
 
 ![Spit-Roasted Project Documentation hero](assets/hero.png)
 
-Polyglot documentation plugin (`v0.4.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
+Polyglot documentation plugin (`v0.5.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
 
 Spit-Roast discovers language profiles from your repository and adds idiomatic source docstrings after you confirm the scope. It also builds an Astro Starlight site, records reproducible terminal demos, and prepares a reviewable GitHub Pages path.
 

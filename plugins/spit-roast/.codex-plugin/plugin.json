@@ -1,6 +1,6 @@
 {
   "name": "spit-roast",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Spit-Roasted Project Documentation: polyglot source-level docstrings with dynamic language profiles and GitHub Pages-ready docs sites.",
   "author": {
     "name": "Avery Freeman",

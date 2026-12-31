@@ -189,6 +189,7 @@ class TestSpitRoastGovernanceAndBoundaries(unittest.TestCase):
         self.assertTrue((REPO_ROOT / "site" / "pnpm-lock.yaml").is_file())
         self.assertTrue((REPO_ROOT / "site" / "src" / "content.config.ts").is_file())
         self.assertTrue((REPO_ROOT / "site" / "src" / "assets" / "hero.png").is_file())
+        self.assertTrue((REPO_ROOT / ".github" / "workflows" / "pages.yml").is_file())
         for ref_page in ("skills.md", "stages.md", "languages.md", "tier2-packs.md"):
             self.assertTrue(
                 (REPO_ROOT / "site" / "src" / "content" / "docs" / "reference" / ref_page).is_file(),
@@ -420,8 +421,8 @@ class TestUserFacingSkills(unittest.TestCase):
         self.assertIn("../../references/stages/verify-site.md", build_docs)
 
 
-class TestReleaseV040Consistency(unittest.TestCase):
-    EXPECTED_VERSION = "0.4.0"
+class TestReleaseV050Consistency(unittest.TestCase):
+    EXPECTED_VERSION = "0.5.0"
 
     def test_version_parity_across_manifests_docs_and_pi_shim(self) -> None:
         for manifest_path in (

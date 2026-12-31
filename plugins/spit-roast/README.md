@@ -1,6 +1,6 @@
 # Spit-Roasted Project Documentation (`spit-roast`)
 
-Spit-Roasted Project Documentation (`v0.4.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) turn polyglot repositories into readable source docstrings, navigable documentation sites, and deterministic terminal demos. It starts with a read-only discovery pass, confirms the active language profile(s) before writing, and loads internal workflow stages on demand.
+Spit-Roasted Project Documentation (`v0.5.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) turn polyglot repositories into readable source docstrings, navigable documentation sites, and deterministic terminal demos. It starts with a read-only discovery pass, confirms the active language profile(s) before writing, and loads internal workflow stages on demand.
 
 Full guides and generated references live at **[averyfreeman.github.io/spit-roast](https://averyfreeman.github.io/spit-roast/)**.
 
@@ -24,7 +24,7 @@ When a repository uses an unprofiled Tier 2 language (such as Zig, Elixir, Swift
 
 ## What is intentionally not included
 
-Version 0.4.0 remains skills-first: no MCP server, app reference, lifecycle hook, or Python runtime is bundled in `plugins/spit-roast/`.
+Version 0.5.0 remains skills-first: no MCP server, app reference, lifecycle hook, or Python runtime is bundled in `plugins/spit-roast/`.
 
 ## A safe default
 
