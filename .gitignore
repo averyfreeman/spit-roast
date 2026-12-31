@@ -11,6 +11,9 @@
 node_modules/
 .astro/
 dist/
+site/node_modules/
+site/dist/
+site/.astro/
 build/
 coverage/
 *.tgz
