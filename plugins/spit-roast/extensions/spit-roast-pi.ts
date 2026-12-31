@@ -53,7 +53,7 @@ export default function (pi: PiExtensionAPI) {
     description: "Show Spit-Roasted Project Documentation plugin status and workflow overview",
     handler: async (_args, ctx) => {
       ctx.ui.notify(
-        "Spit-Roasted Project Documentation (v0.5.0) active: 4 skills loaded (spit-roast, add-docstrings, build-docs, record-demos) with dynamic language profiles and gated workflow stages.",
+        "Spit-Roasted Project Documentation (v0.6.0) active: 5 skills loaded (spit-roast, add-docstrings, build-docs, build-man, record-demos) with dynamic language profiles, ecosystem-gated manpage resources, and gated workflow stages.",
         "info",
       );
     },

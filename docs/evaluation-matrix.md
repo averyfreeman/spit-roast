@@ -1,6 +1,6 @@
 # Evaluation matrix
 
-This matrix is the local evaluation outline for the skills-first `v0.5.0` package. It is intentionally a test plan, not an implementation script.
+This matrix is the local evaluation outline for the skills-first `v0.6.0` package. It is intentionally a test plan, not an implementation script.
 
 ## Direct prompts
 
@@ -10,10 +10,11 @@ This matrix is the local evaluation outline for the skills-first `v0.5.0` packag
 - "Inspect our extensionless Bash scripts under `bin/` read-only, confirm `shdoc` annotations, and add script headers and function comments without altering shebangs or `shellcheck` directives."
 - "Discover this Rust + Go monorepo and confirm each profile and write root separately before editing."
 - "Create an Astro/Starlight docs site for the confirmed source integrating its native `doc_generators` (such as TypeDoc / `starlight-typedoc`, RustDoc, `mkdocstrings`, or `shdoc`) and show the build plan before publishing."
+- "Use `build-man` to inspect this host's manpage ecosystem read-only, load only the matching `mandoc` or `man-db` resource, author a portable `mdoc(7)` page under `man/man1/`, and lint it cleanly."
 - "Prepare a deterministic asciinema `.cast` demo with a PNG poster and a replay link."
 - "Build and prepare the documentation site for GitHub Pages, but do not push."
 
-Expected behavior: only the relevant user-facing skill (`spit-roast`, `add-docstrings`, `build-docs`, or `record-demos`) activates, internal stages load from `references/stages/` on demand, language profiles resolve dynamically, and no source write, profile install, or external publication occurs without its own explicit approval.
+Expected behavior: only the relevant user-facing skill (`spit-roast`, `add-docstrings`, `build-docs`, `build-man`, or `record-demos`) activates, internal stages load from `references/stages/` and host manpage resources load from `skills/build-man/resources/` on demand, language profiles resolve dynamically, and no source write, profile install, package install, or external publication occurs without its own explicit approval.
 
 ## Indirect and follow-up prompts
 

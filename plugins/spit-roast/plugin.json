@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spit-roast",
-  "version": "0.5.0",
-  "description": "Spit-Roasted Project Documentation: polyglot source-level docstrings with dynamic language profiles and GitHub Pages-ready docs sites.",
+  "version": "0.6.0",
+  "description": "Spit-Roasted Project Documentation: polyglot source-level docstrings with dynamic language profiles, Unix man pages, and GitHub Pages-ready docs sites.",
   "author": {
     "name": "Avery Freeman",
     "url": "https://github.com/averyfreeman"
@@ -25,14 +25,18 @@
     "tsdoc",
     "python",
     "bash",
-    "shdoc"
+    "shdoc",
+    "manpages",
+    "mandoc",
+    "man-db",
+    "mdoc"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Spit-Roasted Project Documentation",
         "shortDescription": "Turn polyglot source into readable docs",
-        "longDescription": "Add language-aware docstrings across dynamically discovered language profiles (Rust, Go, TypeScript/JavaScript, Python, Bash, plus extensible Tier 2 packs), then build an Astro/Starlight docs site, deterministic terminal demos, and a reviewable GitHub Pages path.",
+        "longDescription": "Add language-aware docstrings across dynamically discovered language profiles (Rust, Go, TypeScript/JavaScript, Python, Bash, plus extensible Tier 2 packs), author portable Unix man pages with mandoc/man-db gated resources, and build an Astro/Starlight docs site, deterministic terminal demos, and a reviewable GitHub Pages path.",
         "developerName": "Avery Freeman",
         "category": "Developer Tools",
         "capabilities": [

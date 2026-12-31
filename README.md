@@ -2,9 +2,9 @@
 
 ![Spit-Roasted Project Documentation hero](assets/hero.png)
 
-Polyglot documentation plugin (`v0.5.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
+Polyglot documentation plugin (`v0.6.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
 
-Spit-Roast discovers language profiles from your repository and adds idiomatic source docstrings after you confirm the scope. It also builds an Astro Starlight site, records reproducible terminal demos, and prepares a reviewable GitHub Pages path.
+Spit-Roast discovers language profiles from your repository and adds idiomatic source docstrings after you confirm the scope. It also builds an Astro Starlight site, authors portable Unix man pages (`mandoc` and `man-db` compatible), records reproducible terminal demos, and prepares a reviewable GitHub Pages path.
 
 Read the full documentation at **[averyfreeman.github.io/spit-roast](https://averyfreeman.github.io/spit-roast/)**.
 
@@ -13,7 +13,7 @@ Read the full documentation at **[averyfreeman.github.io/spit-roast](https://ave
 | Priority | Harness | Installation |
 | :--- | :--- | :--- |
 | **1** | **Hermes Agent** | Symlink `~/.hermes/plugins/spit-roast -> $HOME/.agents/plugins/spit-roast/plugins/spit-roast` and run `hermes plugins enable spit-roast` |
-| **2** | **Pi Coder (`pi`)** | Run `pi install $HOME/.agents/plugins/spit-roast/plugins/spit-roast` to load all 4 user-facing skills and the `/spit-roast-info` command shim |
+| **2** | **Pi Coder (`pi`)** | Run `pi install $HOME/.agents/plugins/spit-roast/plugins/spit-roast` to load all 5 user-facing skills and the `/spit-roast-info` command shim |
 | **3** | **Codex CLI (`codex`)** | Register with [plugin-governor](https://github.com/averyfreeman/plugin-governor) or run `codex plugin marketplace add` |
 | **4** | **Antigravity CLI (`agy`) & IDE** | Symlink `~/.gemini/config/plugins/spit-roast -> $HOME/.agents/plugins/spit-roast/plugins/spit-roast` and run `agy plugin enable spit-roast` |
 
@@ -25,16 +25,17 @@ Codebases rot when docstrings lag behind exports and READMEs drift out of sync w
 
 1. Read-only discovery runs first. The agent inspects manifests, extensions, and first-line shebangs without running project scripts. It reports candidates, source roots, confidence, and exclusions before it proposes edits.
 2. Confirmation blocks every write. You approve the language profile, comment dialect, write roots, and exclusions before `add-docstrings` edits a single file. Meaningful handwritten comments stay intact.
-3. Internal stages load on demand. Only 4 user-facing skills appear in agent menus (`spit-roast`, `add-docstrings`, `build-docs`, and `record-demos`). Six internal runbooks stay in `plugins/spit-roast/references/stages/` and load only when a stage runs.
+3. Internal stages and platform resources load on demand. Only 5 user-facing skills appear in agent menus (`spit-roast`, `add-docstrings`, `build-docs`, `build-man`, and `record-demos`). Six internal runbooks stay in `plugins/spit-roast/references/stages/` and `build-man`'s `mandoc` / `man-db` / install runbooks stay gated under `skills/build-man/resources/`.
 4. Language profiles resolve dynamically. Core skills never hardcode a fixed language list. You can override or add languages per repository, per workstation, or through shareable `spit-roast-lang-*` packs.
 
 ## User-facing skills and gated stages
 
-Spit-Roast exposes 4 skills in your agent menu:
+Spit-Roast exposes 5 skills in your agent menu:
 
 - `spit-roast` runs the full workflow from discovery through GitHub Pages publication, or runs one requested stage and stops.
 - `add-docstrings` adds idiomatic docstrings to public symbols after profile and scope confirmation.
 - `build-docs` builds an Astro Starlight site that integrates each language profile's native `doc_generators`.
+- `build-man` authors and validates portable Unix man pages (`mdoc(7)` by default) with read-only host discovery gating `resources/mandoc.md`, `resources/man-db.md`, and `resources/install-toolchain.md`.
 - `record-demos` captures deterministic asciinema `.cast` terminal demos with PNG posters.
 
 Six gated stage runbooks live under `plugins/spit-roast/references/stages/`: `discover`, `confirm-language`, `extend-language`, `blueprint`, `publish-pages`, and `verify-site`.
