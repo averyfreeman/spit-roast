@@ -12,6 +12,7 @@ This context records the project vocabulary. Keep definitions precise and free o
 - **Language extension** is the opt-in flow that bootstraps a schema-valid Tier 2 profile locally or scaffolds a shareable `spit-roast-lang-<lang>` pack when a repository uses an unprofiled language.
 - **Adding docstrings** means adding or improving language-idiomatic documentation while preserving valuable handwritten explanations and keeping the diff reviewable.
 - **Building docs** means presenting source documentation as an approachable site with landing, user, reference, and maintenance paths.
+- **Building man pages** means authoring, linting, and packaging Unix manual pages (`mdoc(7)` or an established repository format) using host-gated `mandoc` or `man-db` tooling discovered read-only before loading platform resources.
 - **Blueprint** is the optional read-only component map written to `docs/blueprints/README.md`.
 - **Terminal demo** is a deterministic, fixture-backed terminal recording. The preferred durable asset is a self-hosted `.cast` file with a PNG poster or still.
 - **Pages publication** is the build-and-deploy path for a GitHub Pages artifact.

@@ -11,9 +11,10 @@ Project-wide conventions for coding agents working in this repository.
   - [0004-treat-publication-and-homepage-metadata-as-separate-approvals.md](docs/adr/0004-treat-publication-and-homepage-metadata-as-separate-approvals.md)
   - [0005-docstring-first-boundary-and-minimal-context.md](docs/adr/0005-docstring-first-boundary-and-minimal-context.md)
   - [0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md](docs/adr/0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md)
+  - [0007-add-build-man-skill-with-ecosystem-gated-resources.md](docs/adr/0007-add-build-man-skill-with-ecosystem-gated-resources.md)
 - Formal feature specifications live in `specs/`.
 - The distributable plugin package lives strictly under `plugins/spit-roast/`:
-  - User-facing skills live under `plugins/spit-roast/skills/`.
+  - User-facing skills live under `plugins/spit-roast/skills/` (with optional skill-local progressive-disclosure guides under `skills/<skill>/resources/`).
   - Gated internal workflow stage runbooks live under `plugins/spit-roast/references/stages/`.
   - Dynamically discovered Tier 1 language profiles live under `plugins/spit-roast/references/languages/`.
   - Repository governance, ADRs, `specs/`, `PLAN.md`, and `tests/` stay at the repository root and must never be copied into `plugins/spit-roast/`.
