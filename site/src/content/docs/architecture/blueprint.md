@@ -27,11 +27,11 @@ Repository Root Tooling (outside distributable package per ADR 0001)
 | Component | Path | Responsibility |
 | :--- | :--- | :--- |
 | Distributable manifests | `plugins/spit-roast/{plugin.json,.codex-plugin/plugin.json,package.json}` | Declare metadata, keywords, skills root, and harness bindings. |
-| User-facing skills | `plugins/spit-roast/skills/*/SKILL.md` | Expose `spit-roast`, `add-docstrings`, `build-docs`, and `record-demos`. |
+| User-facing skills | `plugins/spit-roast/skills/*/SKILL.md` | Expose `spit-roast`, `add-docstrings`, `build-docs`, `build-man` (with gated `resources/*.md`), and `record-demos`. |
 | Gated stage runbooks | `plugins/spit-roast/references/stages/*.md` | Progressive-disclosure stages loaded on demand. |
 | Dynamic language profiles | `plugins/spit-roast/references/languages/*.md` | Bundled Tier 1 profiles plus schema and template for Tier 2 extensions. |
 | Pi extension shim | `plugins/spit-roast/extensions/spit-roast-pi.ts` | Registers `/spit-roast-info` in Pi Coder. |
-| Governance & ADRs | `CONTEXT.md`, `AGENTS.md`, `architecture-contract.yaml`, `docs/adr/`, `specs/` | Durable project vocabulary, ADRs `0001`–`0006`, and feature specs. |
+| Governance & ADRs | `CONTEXT.md`, `AGENTS.md`, `architecture-contract.yaml`, `docs/adr/`, `specs/` | Durable project vocabulary, ADRs `0001`–`0007`, and feature specs. |
 | Spec test suite | `tests/test_spit_roast_spec.py` | Zero-dependency Python `unittest` contract and boundary verification. |
 | Reference generator & site | `scripts/gen_docs_reference.py`, `site/`, `.github/workflows/pages.yml` | Extracts live plugin metadata into Starlight pages and deploys to GitHub Pages. |
 

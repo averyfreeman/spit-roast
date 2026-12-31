@@ -1,9 +1,9 @@
 ---
 title: Spit-Roasted Project Documentation
-description: Polyglot documentation plugin for Hermes, Pi Coder, Codex, and Antigravity with dynamic language profiles, idiomatic docstrings, Astro Starlight sites, terminal demos, and GitHub Pages.
+description: Polyglot documentation plugin for Hermes, Pi Coder, Codex, and Antigravity with dynamic language profiles, idiomatic docstrings, Unix man pages, Astro Starlight sites, terminal demos, and GitHub Pages.
 template: splash
 hero:
-  tagline: Turn polyglot source trees into idiomatic docstrings, navigable Starlight sites, deterministic terminal demos, and reviewable GitHub Pages releases.
+  tagline: Turn polyglot source trees into idiomatic docstrings, portable Unix man pages, navigable Starlight sites, deterministic terminal demos, and reviewable GitHub Pages releases.
   image:
     file: ../../assets/hero.png
     alt: Spit-Roasted Project Documentation hero illustration
@@ -32,8 +32,8 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
   <Card title="Confirmation Before Every Write" icon="approve-check-circle">
     Approve the active language profile, comment dialect, write roots, and exclusions before `add-docstrings` edits a single line. Meaningful handwritten prose stays intact.
   </Card>
-  <Card title="4 Skills, 6 Gated Stages" icon="list-format">
-    Keep harness menus clean with four user-facing skills (`spit-roast`, `add-docstrings`, `build-docs`, `record-demos`). Internal stages load on demand from `references/stages/`.
+  <Card title="5 Skills, Gated Stages & Resources" icon="list-format">
+    Keep harness menus clean with five user-facing skills (`spit-roast`, `add-docstrings`, `build-docs`, `build-man`, `record-demos`). Internal stages load from `references/stages/` and host manpage guides (`mandoc`, `man-db`, install contingency) load from `skills/build-man/resources/` only on demand.
   </Card>
   <Card title="Dynamic Polyglot Profiles" icon="puzzle">
     Bundle five Tier 1 profiles (Rust, Go, TypeScript/JavaScript, Python, Bash) and extend to any Tier 2 language locally or via `spit-roast-lang-*` packs.
@@ -45,7 +45,7 @@ import { Card, CardGrid } from '@astrojs/starlight/components';
 Spit-Roast ships as a portable, skills-first package under `plugins/spit-roast/` with zero bundled MCP servers, lifecycle hooks, or Python runtimes. It works across:
 
 - **Hermes Agent** — native symlink at `~/.hermes/plugins/spit-roast`
-- **Pi Coder (`pi`)** — local package install with 4 skills and `/spit-roast-info`
+- **Pi Coder (`pi`)** — local package install with 5 skills and `/spit-roast-info`
 - **OpenAI Codex CLI (`codex`)** — registered through [plugin-governor](https://github.com/averyfreeman/plugin-governor) or local marketplace
 - **Antigravity CLI (`agy`) & IDE** — native symlink at `~/.gemini/config/plugins/spit-roast`
 

@@ -27,7 +27,7 @@ hermes plugins validate "$HOME/.agents/plugins/spit-roast/plugins/spit-roast"
 pi install "$HOME/.agents/plugins/spit-roast/plugins/spit-roast"
 ```
 
-Pi loads all four user-facing skills and registers the `/spit-roast-info` command shim (`plugins/spit-roast/extensions/spit-roast-pi.ts`).
+Pi loads all five user-facing skills and registers the `/spit-roast-info` command shim (`plugins/spit-roast/extensions/spit-roast-pi.ts`).
 
 ### OpenAI Codex CLI (`codex`)
 
