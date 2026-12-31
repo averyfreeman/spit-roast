@@ -93,8 +93,14 @@ class TestSpitRoastGovernanceAndBoundaries(unittest.TestCase):
 
     def test_gitignore_ignores_task_runner_state(self) -> None:
         gitignore = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
-        self.assertIn(".task-runner/", gitignore)
-        self.assertIn(".worktrees/", gitignore)
+        for entry in (
+            ".task-runner/",
+            ".worktrees/",
+            "site/node_modules/",
+            "site/dist/",
+            "site/.astro/",
+        ):
+            self.assertIn(entry, gitignore)
 
     def test_legal_and_notices_docs_have_no_stale_references(self) -> None:
         privacy = (REPO_ROOT / "docs" / "PRIVACY.md").read_text(encoding="utf-8")
@@ -154,9 +160,17 @@ class TestSpitRoastGovernanceAndBoundaries(unittest.TestCase):
                 self.assertGreater(len(str(desc).strip()), 10)
 
     def test_no_stray_executable_bits_on_non_scripts(self) -> None:
+        ignored_dirs = {".git", ".task-runner", "__pycache__", "node_modules", ".astro"}
+        ignored_site_dirs = {
+            REPO_ROOT / "site" / "node_modules",
+            REPO_ROOT / "site" / "dist",
+            REPO_ROOT / "site" / ".astro",
+        }
         offenders: list[str] = []
         for path in REPO_ROOT.rglob("*"):
-            if ".git" in path.parts or ".task-runner" in path.parts or "__pycache__" in path.parts:
+            if any(part in ignored_dirs for part in path.parts):
+                continue
+            if any(path == d or d in path.parents for d in ignored_site_dirs):
                 continue
             if not path.is_file():
                 continue
@@ -166,6 +180,20 @@ class TestSpitRoastGovernanceAndBoundaries(unittest.TestCase):
             if mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH):
                 offenders.append(str(path.relative_to(REPO_ROOT)))
         self.assertEqual(offenders, [], f"Non-script files should not be executable: {offenders}")
+
+    def test_docs_site_blueprint_and_generator_present(self) -> None:
+        self.assertTrue((REPO_ROOT / "docs" / "blueprints" / "README.md").is_file())
+        self.assertTrue((REPO_ROOT / "scripts" / "gen_docs_reference.py").is_file())
+        self.assertTrue((REPO_ROOT / "site" / "astro.config.mjs").is_file())
+        self.assertTrue((REPO_ROOT / "site" / "package.json").is_file())
+        self.assertTrue((REPO_ROOT / "site" / "pnpm-lock.yaml").is_file())
+        self.assertTrue((REPO_ROOT / "site" / "src" / "content.config.ts").is_file())
+        self.assertTrue((REPO_ROOT / "site" / "src" / "assets" / "hero.png").is_file())
+        for ref_page in ("skills.md", "stages.md", "languages.md", "tier2-packs.md"):
+            self.assertTrue(
+                (REPO_ROOT / "site" / "src" / "content" / "docs" / "reference" / ref_page).is_file(),
+                f"Missing generated reference page: {ref_page}",
+            )
 
     def test_relative_markdown_links_resolve(self) -> None:
         md_roots = [

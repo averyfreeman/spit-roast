@@ -1,0 +1,58 @@
+---
+title: Spit-Roasted Project Documentation
+description: Polyglot documentation plugin for Hermes, Pi Coder, Codex, and Antigravity with dynamic language profiles, idiomatic docstrings, Astro Starlight sites, terminal demos, and GitHub Pages.
+template: splash
+hero:
+  tagline: Turn polyglot source trees into idiomatic docstrings, navigable Starlight sites, deterministic terminal demos, and reviewable GitHub Pages releases.
+  image:
+    file: ../../assets/hero.png
+    alt: Spit-Roasted Project Documentation hero illustration
+  actions:
+    - text: Get Started
+      link: ./guides/getting-started/
+      icon: right-arrow
+    - text: Language Profiles
+      link: ./reference/languages/
+      icon: open-book
+      variant: secondary
+    - text: View on GitHub
+      link: https://github.com/averyfreeman/spit-roast
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Why Spit-Roast?
+
+<CardGrid stagger>
+  <Card title="Read-Only Discovery First" icon="magnifier">
+    Inspect manifests, file extensions, and first-line shebangs without executing project scripts. Report candidates, roots, confidence, and exclusions before proposing edits.
+  </Card>
+  <Card title="Confirmation Before Every Write" icon="approve-check-circle">
+    Approve the active language profile, comment dialect, write roots, and exclusions before `add-docstrings` edits a single line. Meaningful handwritten prose stays intact.
+  </Card>
+  <Card title="4 Skills, 6 Gated Stages" icon="list-format">
+    Keep harness menus clean with four user-facing skills (`spit-roast`, `add-docstrings`, `build-docs`, `record-demos`). Internal stages load on demand from `references/stages/`.
+  </Card>
+  <Card title="Dynamic Polyglot Profiles" icon="puzzle">
+    Bundle five Tier 1 profiles (Rust, Go, TypeScript/JavaScript, Python, Bash) and extend to any Tier 2 language locally or via `spit-roast-lang-*` packs.
+  </Card>
+</CardGrid>
+
+## Multi-Harness Portability
+
+Spit-Roast ships as a portable, skills-first package under `plugins/spit-roast/` with zero bundled MCP servers, lifecycle hooks, or Python runtimes. It works across:
+
+- **Hermes Agent** — native symlink at `~/.hermes/plugins/spit-roast`
+- **Pi Coder (`pi`)** — local package install with 4 skills and `/spit-roast-info`
+- **OpenAI Codex CLI (`codex`)** — registered through [plugin-governor](https://github.com/averyfreeman/plugin-governor) or local marketplace
+- **Antigravity CLI (`agy`) & IDE** — native symlink at `~/.gemini/config/plugins/spit-roast`
+
+## Ecosystem Companions
+
+Spit-Roast works standalone or alongside companion plugins in the same multi-harness workstation:
+
+- **[plugin-governor](https://github.com/averyfreeman/plugin-governor)** keeps one canonical checkout per plugin and links it cleanly across harnesses.
+- **[spec-bbq](https://github.com/averyfreeman/spec-bbq)** drives specification planning, domain modeling, and architecture review, handing off to `spit-roast` for blueprints and documentation passes.
+- **[task-runner](https://github.com/averyfreeman/task-runner)** executes dependency-ordered implementation plans with verification evidence per commit.
