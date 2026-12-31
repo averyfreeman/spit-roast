@@ -27,6 +27,6 @@ If no site exists, propose a site root and wait for explicit approval before cre
 - Use the repository's existing package manager and lockfile; never quietly introduce a second package manager.
 - Configure the site base path from the target Pages URL instead of hardcoding a guessed repository name.
 - Build locally and validate links and generated output before proposing publication; keep generated output out of source control unless the repository's workflow requires it.
-- When the user asks to add terminal demos, publish to GitHub Pages, or verify the site in a browser, hand off cleanly to [record-demos](../record-demos/SKILL.md), [publish-pages.md](../../references/stages/publish-pages.md), or [verify-site.md](../../references/stages/verify-site.md) with separate approvals.
+- When the user asks to author Unix man pages, add terminal demos, publish to GitHub Pages, or verify the site in a browser, hand off cleanly to [build-man](../build-man/SKILL.md), [record-demos](../record-demos/SKILL.md), [publish-pages.md](../../references/stages/publish-pages.md), or [verify-site.md](../../references/stages/verify-site.md) with separate approvals.
 
 Report the site root, source content, integrated `doc_generators`, output artifact, base-path assumption, build command, validation result, and any unavailable accessibility or browser checks.

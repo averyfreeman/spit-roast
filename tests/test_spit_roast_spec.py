@@ -118,6 +118,10 @@ class TestSpitRoastGovernanceAndBoundaries(unittest.TestCase):
             "0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md",
             adr_files,
         )
+        self.assertIn(
+            "0007-add-build-man-skill-with-ecosystem-gated-resources.md",
+            adr_files,
+        )
         index = json.loads((adr_dir / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(index["decision_count"], len(adr_files))
         indexed_names = [item["filename"] for item in index["decisions"]]
@@ -387,7 +391,7 @@ class TestGatedWorkflowStages(unittest.TestCase):
 
 
 class TestUserFacingSkills(unittest.TestCase):
-    EXPECTED_SKILLS = ("add-docstrings", "build-docs", "record-demos", "spit-roast")
+    EXPECTED_SKILLS = ("add-docstrings", "build-docs", "build-man", "record-demos", "spit-roast")
 
     def test_exact_user_facing_skill_set(self) -> None:
         skills_dir = PLUGIN_ROOT / "skills"
@@ -407,6 +411,7 @@ class TestUserFacingSkills(unittest.TestCase):
             "../../references/stages/blueprint.md",
             "../../references/stages/publish-pages.md",
             "../../references/stages/verify-site.md",
+            "../build-man/SKILL.md",
         ):
             self.assertIn(ref, spit_roast)
 
@@ -419,10 +424,65 @@ class TestUserFacingSkills(unittest.TestCase):
         self.assertIn("../../references/language-profile-schema.md", build_docs)
         self.assertIn("../../references/stages/publish-pages.md", build_docs)
         self.assertIn("../../references/stages/verify-site.md", build_docs)
+        self.assertIn("../build-man/SKILL.md", build_docs)
 
 
-class TestReleaseV050Consistency(unittest.TestCase):
-    EXPECTED_VERSION = "0.5.0"
+class TestBuildManSkillAndGatedResources(unittest.TestCase):
+    EXPECTED_RESOURCES = ("install-toolchain.md", "man-db.md", "mandoc.md")
+
+    def test_build_man_skill_gates_ecosystem_resources_behind_discovery(self) -> None:
+        skill_dir = PLUGIN_ROOT / "skills" / "build-man"
+        skill_md = skill_dir / "SKILL.md"
+        self.assertTrue(skill_md.is_file(), "Missing skills/build-man/SKILL.md")
+        meta, body = extract_frontmatter(skill_md)
+        self.assertEqual(meta.get("name"), "build-man")
+        self.assertIn("man", str(meta.get("description", "")).lower())
+
+        for token in (
+            "resources/mandoc.md",
+            "resources/man-db.md",
+            "resources/install-toolchain.md",
+            "mdoc(7)",
+            "mandoc",
+            "man-db",
+        ):
+            self.assertIn(token, body)
+
+        resources_dir = skill_dir / "resources"
+        self.assertTrue(resources_dir.is_dir(), "Missing skills/build-man/resources/")
+        actual = sorted(p.name for p in resources_dir.glob("*.md"))
+        self.assertEqual(actual, sorted(self.EXPECTED_RESOURCES))
+
+    def test_mandoc_resource_contract(self) -> None:
+        text = (PLUGIN_ROOT / "skills" / "build-man" / "resources" / "mandoc.md").read_text(encoding="utf-8")
+        for token in ("mandoc -Tlint", "col -b", "man ./", "man-db"):
+            self.assertIn(token, text)
+
+    def test_man_db_resource_contract(self) -> None:
+        text = (PLUGIN_ROOT / "skills" / "build-man" / "resources" / "man-db.md").read_text(encoding="utf-8")
+        for token in ("groff -ww -z", "man -l", "lexgrog", "mandoc"):
+            self.assertIn(token, text)
+
+    def test_install_toolchain_contingency_resource_contract(self) -> None:
+        text = (
+            PLUGIN_ROOT / "skills" / "build-man" / "resources" / "install-toolchain.md"
+        ).read_text(encoding="utf-8")
+        for token in (
+            "apt",
+            "dnf",
+            "pacman",
+            "apk",
+            "zypper",
+            "brew",
+            "jgm/pandoc",
+            "pipe remote downloads directly into a shell",
+        ):
+            self.assertIn(token, text)
+        self.assertIn("confirmation", text.lower())
+
+
+class TestReleaseV060Consistency(unittest.TestCase):
+    EXPECTED_VERSION = "0.6.0"
 
     def test_version_parity_across_manifests_docs_and_pi_shim(self) -> None:
         for manifest_path in (
@@ -439,7 +499,8 @@ class TestReleaseV050Consistency(unittest.TestCase):
 
         pi_shim = (PLUGIN_ROOT / "extensions" / "spit-roast-pi.ts").read_text(encoding="utf-8")
         self.assertIn(f"v{self.EXPECTED_VERSION}", pi_shim)
-        self.assertIn("4 skills", pi_shim)
+        self.assertIn("5 skills", pi_shim)
+        self.assertIn("build-man", pi_shim)
         self.assertNotIn("get-started", pi_shim)
 
         for doc_path in (
@@ -461,7 +522,7 @@ class TestReleaseV050Consistency(unittest.TestCase):
             PLUGIN_ROOT / "package.json",
         ):
             keywords = json.loads(manifest_path.read_text(encoding="utf-8"))["keywords"]
-            for kw in ("typescript", "tsdoc", "python", "bash", "rust", "go"):
+            for kw in ("typescript", "tsdoc", "python", "bash", "rust", "go", "manpages", "mandoc", "man-db", "mdoc"):
                 self.assertIn(
                     kw,
                     keywords,
@@ -473,21 +534,23 @@ class TestReleaseV050Consistency(unittest.TestCase):
         self.assertNotIn("two earlier analysis reports", root_readme.lower())
         self.assertNotIn("CONTEXT-MAP.md", root_readme)
         self.assertNotIn("Rust or Go profile", root_readme)
+        self.assertIn("build-man", root_readme)
 
         eval_matrix = (REPO_ROOT / "docs" / "evaluation-matrix.md").read_text(encoding="utf-8")
         self.assertNotIn("homepage field", eval_matrix.lower())
         self.assertNotIn("website link on github", eval_matrix.lower())
-        for token in ("TypeScript", "TSDoc", "Python", "Bash", "Starlight", "Tier 2"):
+        for token in ("TypeScript", "TSDoc", "Python", "Bash", "Starlight", "Tier 2", "build-man"):
             self.assertIn(token, eval_matrix)
 
     def test_formal_spec_and_standardized_agents_directives_present(self) -> None:
-        spec_dir = REPO_ROOT / "specs" / "001-polyglot-dynamic-profiles-v040"
-        spec_md = spec_dir / "spec.md"
-        tasks_md = spec_dir / "tasks.md"
-        self.assertTrue(spec_md.is_file(), "Missing specs/001-polyglot-dynamic-profiles-v040/spec.md")
-        self.assertTrue(tasks_md.is_file(), "Missing specs/001-polyglot-dynamic-profiles-v040/tasks.md")
+        for spec_name in ("001-polyglot-dynamic-profiles-v040", "003-build-man-skill"):
+            spec_dir = REPO_ROOT / "specs" / spec_name
+            spec_md = spec_dir / "spec.md"
+            tasks_md = spec_dir / "tasks.md"
+            self.assertTrue(spec_md.is_file(), f"Missing specs/{spec_name}/spec.md")
+            self.assertTrue(tasks_md.is_file(), f"Missing specs/{spec_name}/tasks.md")
 
-        spec_text = spec_md.read_text(encoding="utf-8")
+        spec_text = (REPO_ROOT / "specs" / "001-polyglot-dynamic-profiles-v040" / "spec.md").read_text(encoding="utf-8")
         for token in ("FR-1", "FR-2", "Acceptance Criteria", "references/stages/blueprint.md"):
             self.assertIn(token, spec_text)
 
@@ -500,6 +563,7 @@ class TestReleaseV050Consistency(unittest.TestCase):
             self.assertIn(heading, agents_text)
         self.assertIn("git worktree add .worktrees/feat-<slug>", agents_text)
         self.assertIn("0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md", agents_text)
+        self.assertIn("0007-add-build-man-skill-with-ecosystem-gated-resources.md", agents_text)
 
 
 if __name__ == "__main__":
