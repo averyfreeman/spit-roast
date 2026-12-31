@@ -1,13 +1,20 @@
 schema_version: 1.0.0
-revision: 1
+revision: 2
 scope: spit-roast
-problem: A portable plugin that adds source-level docstrings and serves the result through a documentation site and GitHub Pages.
+problem: A portable, skills-first plugin that adds source-level docstrings across dynamically discovered language profiles and serves the result through a documentation site and GitHub Pages.
+language_discovery: dynamic
+profile_registry: plugins/spit-roast/references/languages
 languages:
-    - go
     - rust
+    - go
+    - typescript
+    - javascript
+    - python
+    - bash
 adr_files:
     - docs/adr/0001-keep-the-distributable-package-separate-from-repository-governance.md
     - docs/adr/0002-use-a-skills-first-plugin-boundary-for-v1.md
     - docs/adr/0003-detect-language-profiles-then-require-confirmation-before-source-writes.md
     - docs/adr/0004-treat-publication-and-homepage-metadata-as-separate-approvals.md
     - docs/adr/0005-docstring-first-boundary-and-minimal-context.md
+    - docs/adr/0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md

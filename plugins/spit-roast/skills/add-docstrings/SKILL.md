@@ -1,36 +1,36 @@
 ---
 name: add-docstrings
-description: Add or improve idiomatic Rust and Go documentation in a confirmed scope while preserving handwritten prose and producing a reviewable diff.
+description: Discover languages dynamically, confirm a language profile and write scope, and add idiomatic source docstrings while preserving handwritten prose and producing a reviewable diff.
 ---
 
 # Add docstrings
 
-Use this skill only after the user confirms a language profile and write scope. The goal is useful documentation, not comment noise.
+Use this skill when the user wants to add or improve source-level docstrings without necessarily building a documentation site. The goal is accurate, idiomatic documentation at the definition site, not comment noise.
 
 ## Before writing
 
-If `docs/blueprints/README.md` exists, read it first to choose the first public surfaces. If it is missing, continue with language discovery and available repository context. Do not require spec-bbq files, ADRs, CONTEXT.md, or any Git BBQ file.
+1. If no confirmed language profile exists yet in this session, run [discover.md](../../references/stages/discover.md) first (read-only), then [confirm-language.md](../../references/stages/confirm-language.md) to get explicit user approval before editing source files.
+2. If the repository uses an unprofiled language, offer [extend-language.md](../../references/stages/extend-language.md) so a schema-valid profile is approved before writing.
+3. If `docs/blueprints/README.md` exists, read it to prioritize public surfaces (or offer optional [blueprint.md](../../references/stages/blueprint.md)). Never require `AGENTS.md`, `CONTEXT.md`, ADRs, or specs.
+4. Load the confirmed language profile file(s) from the Profile Resolution Chain defined in [language-profile-schema.md](../../references/language-profile-schema.md).
+5. Record the starting state and inspect existing comments, public symbols, tests, examples, README terminology, and error paths. Prefer public API coverage first.
 
-Record the starting state and inspect existing comments, public symbols, tests, examples, README terminology, and error paths. Prefer public API coverage first. Do not overwrite meaningful prose merely to make wording uniform. Do not generate claims about performance, safety, panics, error values, thread safety, or compatibility unless the repository supports them.
+## Editing rules
 
-Keep generated, vendored, third-party, build, coverage, fixture, and tool-owned paths excluded. Avoid formatting-only churn. Keep changes small enough for a human to review and make the proposed file scope visible before applying it.
+- Follow the confirmed profile's `## Public surface`, `## Default exclusions`, and `## Docstring idioms` sections (and the user's confirmed dialect when a language supports multiple formats).
+- Preserve meaningful handwritten prose; do not rewrite accurate comments solely for uniform phrasing.
+- Preserve language directives, shebangs, linter pragmas, type-ignore annotations, build tags, and working doctests/examples.
+- Never claim performance, safety, panics, exceptions, error values, thread safety, exit codes, or compatibility guarantees unless the code or tests support them.
+- Keep generated, vendored, third-party, build, coverage, fixture, and tool-owned paths excluded unless explicitly opted in.
+- Keep changes bounded and reviewable; avoid formatting-only churn outside touched symbols.
 
-## Language idioms
-
-- Rust: use `///` for items and `//!` for modules or crates; document inputs, outputs, errors, panics, safety, feature gates, and examples only when evidenced. Keep links and code examples valid.
-- Go: use package comments and comments immediately above exported declarations; begin comments with the exported name when required by local style. Document nil, error, blocking, and side-effect behavior only when evidenced.
-
-Use the repository's formatter and validation commands when available. Typical checks may include Rust formatting, check, tests, and documentation builds, or Go formatting, tests, vetting, and package documentation checks. These are examples, not permission to invent a new toolchain or alter dependency files.
-
-## Review and validation
+## Validation and review
 
 After writing:
 
 1. Show changed paths and a concise diff summary.
-2. Check syntax and formatting without hiding unrelated changes.
-3. Verify examples, links, and public-symbol coverage where the repository provides a reliable check.
-4. Re-run the relevant tests or documentation checks that are available.
-5. Report checks that were skipped, failed, or unavailable; never label unrun checks as passed.
+2. Run only the checks listed under the confirmed profile's `## Validation and docs bridge` that are actually installed and configured in the repository. Never invent a new toolchain or silently alter dependency files.
+3. Verify syntax, formatting, links, examples, and public-symbol coverage where reliable checks exist.
+4. Report every check actually run, plus any checks skipped, failed, or unavailable; never label unrun checks as passed.
 
-If the source is too ambiguous to document honestly, leave it unchanged and report the question. A partial, trustworthy pass beats a confidently wrong one.
-
+If a symbol's behavior is too ambiguous to document honestly, leave it unchanged and report the open question.

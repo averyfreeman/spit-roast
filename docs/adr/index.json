@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-26T07:55:21.111360Z",
-  "decision_count": 5,
+  "generated_at": "2026-12-31T03:41:26.588840Z",
+  "decision_count": 6,
   "decisions": [
     {
       "number": 1,
@@ -42,6 +42,14 @@
       "filename": "0005-docstring-first-boundary-and-minimal-context.md",
       "path": "docs/adr/0005-docstring-first-boundary-and-minimal-context.md",
       "body": "---\nstatus: accepted\n---\n\n# Use a docstring-first boundary with minimal context requirements\n\nSpit-roast's primary job is to make source code readable at the definition site by adding accurate docstrings to the public surface. Documentation sites, Markdown exports, man pages, IDE hover text, and agent context consume that source-level description.\n\nThe plugin requires only a target repository root, read access to source and manifests, user approval before writes, and a confirmed language profile before `add-docstrings` edits source. Repository instructions, ADRs, specs, and `docs/blueprints/README.md` are optional reads when present.\n\nWe removed the standalone `git-bbq-integration` skill, `set-homepage`, and legacy Git BBQ repository scaffolding. Integration no longer fails because an optional file is missing. The blueprint and docstring skills are separate: `blueprint` is read-only and writes `docs/blueprints/README.md`; `add-docstrings` mutates source only after confirmation.\n"
+    },
+    {
+      "number": 6,
+      "title": "Use dynamic language profiles, gated workflow stages, and Tier 2 extension packs",
+      "status": "accepted",
+      "filename": "0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md",
+      "path": "docs/adr/0006-dynamic-language-profiles-stage-gating-and-tier2-extensions.md",
+      "body": "---\nstatus: accepted\n---\n\n# Use dynamic language profiles, gated workflow stages, and Tier 2 extension packs\n\nSpit-roast v0.1\u2013v0.3.1 hardcoded Rust and Go rules across multiple skills and exposed nine separate skills at the top level, including internal checkpoints (`discover-codebase`, `confirm-language`) that are workflow stages rather than standalone user entrypoints. That structure made adding new languages repetitive, inflated idle prompt context, and left repositories in other languages at a dead end.\n\nWe decided:\n\n1. **Gate internal workflow stages under `plugins/spit-roast/references/stages/`.** Expose only genuine user-facing entrypoints under `plugins/spit-roast/skills/`: `spit-roast` (end-to-end workflow, replacing `get-started`), `add-docstrings`, `build-docs`, and `record-demos`. Move `discover`, `confirm-language`, `extend-language`, `blueprint`, `publish-pages`, and `verify-site` into progressive-disclosure stage runbooks read on demand.\n2. **Discover language profiles dynamically from YAML-frontmatter Markdown files.** Store built-in Tier 1 profiles under `plugins/spit-roast/references/languages/*.md` (`rust`, `go`, `typescript-javascript`, `python`, `bash`) using a standard frontmatter and six-section schema defined in `plugins/spit-roast/references/language-profile-schema.md`. Skills and stages enumerate installed profiles dynamically instead of hardcoding language lists.\n3. **Support Tier 2 language extensions through a four-layer Profile Resolution Chain** (highest precedence first):\n   - `<target-repo>/.spit-roast/languages/*.md` (project-specific overrides or custom languages);\n   - `~/.config/spit-roast/languages/*.md` (user-local extensions);\n   - installed pack repositories matching `spit-roast-lang-*/languages/*.md` (following the `spit-roast-pack.json` contract, supporting single-language or multi-language packs);\n   - `<plugin-root>/references/languages/*.md` (bundled Tier 1 profiles).\n4. **Provide an opt-in `extend-language` stage** so an agent encountering an unprofiled Tier 2 language (such as Zig, Elixir, Swift, Java/Kotlin, C#, C/C++, or Ruby) can draft a schema-valid profile from `references/language-profile.template.md` and, with user approval, install it locally or scaffold a shareable `spit-roast-lang-<lang>` pack repo.\n\nThis extends ADR 0003 while preserving ADR 0001 (package/governance separation), ADR 0002 (skills-first, zero runtime/MCP inside `plugins/spit-roast/`), and ADR 0005 (docstring-first minimal context).\n"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "spit-roast",
-  "version": "0.3.1",
-  "description": "Spit-Roasted Project Documentation: add source-level docstrings and build a GitHub Pages-ready site.",
+  "version": "0.4.0",
+  "description": "Spit-Roasted Project Documentation: polyglot source-level docstrings with dynamic language profiles and GitHub Pages-ready docs sites.",
   "author": {
     "name": "Avery Freeman",
     "url": "https://github.com/averyfreeman"
@@ -16,14 +16,21 @@
     "asciinema",
     "astro",
     "starlight",
+    "polyglot",
     "rust",
-    "go"
+    "go",
+    "typescript",
+    "javascript",
+    "tsdoc",
+    "python",
+    "bash",
+    "shdoc"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Spit-Roasted Project Documentation",
-    "shortDescription": "Turn source into readable docs",
-    "longDescription": "Add language-aware docstrings to a repository, then build a documentation site, deterministic terminal demos, and a reviewable GitHub Pages path. Spit-roast starts with a read-only discovery pass, asks before source writes, and keeps context reads optional.",
+    "shortDescription": "Turn polyglot source into readable docs",
+    "longDescription": "Add language-aware docstrings across dynamically discovered language profiles (Rust, Go, TypeScript/JavaScript, Python, Bash, plus extensible Tier 2 packs), then build an Astro/Starlight docs site, deterministic terminal demos, and a reviewable GitHub Pages path.",
     "developerName": "Avery Freeman",
     "category": "Developer Tools",
     "capabilities": [

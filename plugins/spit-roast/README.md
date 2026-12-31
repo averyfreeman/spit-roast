@@ -1,24 +1,29 @@
 # Spit-Roasted Project Documentation (`spit-roast`)
 
-Spit-Roasted Project Documentation (`v0.3.1`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) make a repository easier to read, easier to teach, and easier to share. It starts with a quiet inspection, asks which language profile is actually wanted, and only then adds source docstrings.
+Spit-Roasted Project Documentation (`v0.4.0`) helps coding agents (**Hermes Agent**, **Pi Coder**, **Codex**, and **Antigravity CLI / IDE**) turn polyglot repositories into readable source docstrings, navigable documentation sites, and deterministic terminal demos. It starts with a read-only discovery pass, confirms the active language profile(s) before writing, and loads internal workflow stages on demand.
 
-## What is included
+## User-facing skills
 
-- Read-only repository and language discovery.
-- Rust and Go confirmation profiles, with room for later languages.
-- Optional `blueprint` output at `docs/blueprints/README.md`.
-- Reviewable, idiomatic docstring changes that avoid generated and vendored code.
-- Astro/Starlight-style documentation-site guidance with a custom landing page and useful navigation.
-- Deterministic terminal demonstrations using self-hosted `.cast` recordings and PNG posters.
-- GitHub Pages build, artifact, and deployment guidance.
-- Optional responsive browser verification that reports limitations without blocking the core work.
-- Optional repository instruction, ADR, spec, and blueprint context reads.
+- **`spit-roast`** — End-to-end documentation workflow (discovery -> confirmation/extension -> optional blueprint -> docstrings -> docs site -> demos -> Pages -> browser verification).
+- **`add-docstrings`** — Standalone source docstring pass with dynamic language discovery and confirmation.
+- **`build-docs`** — Astro/Starlight-style documentation site builder integrating each language profile's native `doc_generators`, plus optional GitHub Pages and browser verification stages.
+- **`record-demos`** — Deterministic asciinema `.cast` terminal recordings with PNG posters.
+
+## Dynamic language profiles & Tier 2 extensions
+
+Language profiles are self-describing YAML-frontmatter Markdown files discovered dynamically through the four-layer Profile Resolution Chain (`references/language-profile-schema.md`):
+
+1. `<target-repo>/.spit-roast/languages/*.md` (repo-local overrides)
+2. `~/.config/spit-roast/languages/*.md` (user-local extensions)
+3. Installed `spit-roast-lang-*/languages/*.md` Tier 2 language packs
+4. Bundled Tier 1 profiles in `references/languages/`: **Rust**, **Go**, **TypeScript / JavaScript** (TSDoc / JSDoc), **Python** (PEP 257 / Google / NumPy / Sphinx-reST), and **Bash / POSIX Shell** (`shdoc` / structured comments).
+
+When a repository uses an unprofiled Tier 2 language (such as Zig, Elixir, Swift, Java/Kotlin, C#, C/C++, or Ruby), `spit-roast` offers an opt-in `extend-language` stage to draft a schema-valid profile locally or scaffold a shareable `spit-roast-lang-<name>` pack.
 
 ## What is intentionally not included
 
-Version 0.3.1 does not bundle an MCP server, app reference, or lifecycle hook. The plugin can still use host-provided browser and GitHub capabilities when they are available, but those capabilities are not silently assumed.
+Version 0.4.0 remains skills-first: no MCP server, app reference, lifecycle hook, or Python runtime is bundled in `plugins/spit-roast/`.
 
 ## A safe default
 
-Ask for discovery first when the repository is unfamiliar. A good first prompt is: “Discover this repository’s language profiles and propose a docstring and documentation-site plan without changing files.” Once the profile is confirmed, the rest of the workflow can be staged as small, inspectable pieces.
-
+Start with discovery when a repository is unfamiliar: *"Discover this repository's language profiles and propose a docstring and documentation-site plan without changing files."*

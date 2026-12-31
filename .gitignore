@@ -6,6 +6,8 @@
 .DS_Store
 .env
 .env.*
+.task-runner/
+.worktrees/
 node_modules/
 .astro/
 dist/
@@ -16,5 +18,3 @@ coverage/
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.scannerwork/
-
