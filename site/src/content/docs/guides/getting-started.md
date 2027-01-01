@@ -41,6 +41,16 @@ agy plugin enable spit-roast
 agy plugin validate "$HOME/.agents/plugins/spit-roast/plugins/spit-roast"
 ```
 
+## Install optional workstation dependencies
+
+Spit-Roast keeps `plugins/spit-roast/` zero-runtime and skills-first, while providing a repo-root onboarding script to inspect and install optional companion tools (`node`/`pnpm`, `asciinema`/`agg`, `mandoc`/`groff`, `gh`) by capability tier:
+
+```bash
+cd "$HOME/.agents/plugins/spit-roast"
+./scripts/install-deps.sh --check
+./scripts/install-deps.sh --tier docs,demos,man,gh
+```
+
 ## Safe first prompt
 
 When opening an unfamiliar repository, start in read-only discovery mode:

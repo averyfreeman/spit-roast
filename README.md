@@ -2,7 +2,7 @@
 
 ![Spit-Roasted Project Documentation hero](assets/hero.png)
 
-Polyglot documentation plugin (`v0.6.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
+Polyglot documentation plugin (`v0.7.0`) for **Hermes Agent**, **Pi Coder (`pi`)**, **OpenAI Codex CLI (`codex`)**, and **Antigravity CLI (`agy`) / Antigravity IDE**.
 
 Spit-Roast discovers language profiles from your repository and adds idiomatic source docstrings after you confirm the scope. It also builds an Astro Starlight site, authors portable Unix man pages (`mandoc` and `man-db` compatible), records reproducible terminal demos, and prepares a reviewable GitHub Pages path.
 
@@ -36,7 +36,7 @@ Spit-Roast exposes 5 skills in your agent menu:
 - `add-docstrings` adds idiomatic docstrings to public symbols after profile and scope confirmation.
 - `build-docs` builds an Astro Starlight site that integrates each language profile's native `doc_generators`.
 - `build-man` authors and validates portable Unix man pages (`mdoc(7)` by default) with read-only host discovery gating `resources/mandoc.md`, `resources/man-db.md`, and `resources/install-toolchain.md`.
-- `record-demos` captures deterministic asciinema `.cast` terminal demos with PNG posters.
+- `record-demos` captures deterministic asciinema `.cast` terminal demos with PNG posters, plus a gated merged Command Reference layout (left resizable demo, right written command + sub-args) for terminal applications.
 
 Six gated stage runbooks live under `plugins/spit-roast/references/stages/`: `discover`, `confirm-language`, `extend-language`, `blueprint`, `publish-pages`, and `verify-site`.
 
@@ -70,6 +70,7 @@ Spit-Roast works standalone or alongside three companion plugins:
 - `plugins/spit-roast/` holds the distributable plugin package (`skills/`, `references/stages/`, `references/languages/`, `extensions/`, and manifests).
 - `site/` holds the Astro Starlight documentation site published to [averyfreeman.github.io/spit-roast](https://averyfreeman.github.io/spit-roast/).
 - `scripts/gen_docs_reference.py` generates Starlight Markdown reference pages from live skill, stage, and language profile files using only the Python standard library.
+- `scripts/install-deps.sh` audits and installs optional companion tools (`node`/`pnpm`, `asciinema`/`agg`, `mandoc`/`groff`, `gh`) by capability tier (`./scripts/install-deps.sh --check` or `--tier docs,demos,man,gh`).
 - `docs/adr/` and `docs/blueprints/README.md` store architecture decision records (`index.json`) and the repository component blueprint.
 - `CONTEXT.md` and `architecture-contract.yaml` define project vocabulary and architecture rules.
 - `tests/test_spit_roast_spec.py` runs the stdlib Python specification and boundary test suite.

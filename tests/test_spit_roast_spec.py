@@ -6,6 +6,7 @@ import json
 import os
 import re
 import stat
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -481,8 +482,55 @@ class TestBuildManSkillAndGatedResources(unittest.TestCase):
         self.assertIn("confirmation", text.lower())
 
 
-class TestReleaseV060Consistency(unittest.TestCase):
-    EXPECTED_VERSION = "0.6.0"
+class TestRecordDemosCommandLayoutAndOnboarding(unittest.TestCase):
+    def test_terminal_app_command_demos_resource_contract(self) -> None:
+        resource = (
+            PLUGIN_ROOT
+            / "skills"
+            / "record-demos"
+            / "resources"
+            / "terminal-app-command-demos.md"
+        )
+        self.assertTrue(resource.is_file(), "Missing terminal-app-command-demos.md")
+        text = resource.read_text(encoding="utf-8")
+        for token in (
+            "terminal / CLI application",
+            "Left column",
+            "Right column",
+            "fit: 'width'",
+            "CommandDemo",
+            "--cols 72 --rows 14",
+            "900px",
+        ):
+            self.assertIn(token, text)
+
+        record_demos = (PLUGIN_ROOT / "skills" / "record-demos" / "SKILL.md").read_text(encoding="utf-8")
+        build_docs = (PLUGIN_ROOT / "skills" / "build-docs" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("resources/terminal-app-command-demos.md", record_demos)
+        self.assertIn("../record-demos/resources/terminal-app-command-demos.md", build_docs)
+
+    def test_dependencies_matrix_and_repo_root_install_script(self) -> None:
+        deps_doc = PLUGIN_ROOT / "references" / "dependencies.md"
+        self.assertTrue(deps_doc.is_file(), "Missing references/dependencies.md")
+        deps_text = deps_doc.read_text(encoding="utf-8")
+        for token in ("asciinema", "agg", "pnpm", "mandoc", "scripts/install-deps.sh"):
+            self.assertIn(token, deps_text)
+
+        installer = REPO_ROOT / "scripts" / "install-deps.sh"
+        self.assertTrue(installer.is_file(), "Missing scripts/install-deps.sh")
+        syntax = subprocess.run(["sh", "-n", str(installer)], capture_output=True, text=True)
+        self.assertEqual(syntax.returncode, 0, syntax.stderr)
+        check = subprocess.run(
+            ["sh", str(installer), "--check", "--dry-run"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(check.returncode, 0, check.stderr)
+        self.assertIn("spit-roast dependency check", check.stdout)
+
+
+class TestReleaseV070Consistency(unittest.TestCase):
+    EXPECTED_VERSION = "0.7.0"
 
     def test_version_parity_across_manifests_docs_and_pi_shim(self) -> None:
         for manifest_path in (
@@ -543,7 +591,11 @@ class TestReleaseV060Consistency(unittest.TestCase):
             self.assertIn(token, eval_matrix)
 
     def test_formal_spec_and_standardized_agents_directives_present(self) -> None:
-        for spec_name in ("001-polyglot-dynamic-profiles-v040", "003-build-man-skill"):
+        for spec_name in (
+            "001-polyglot-dynamic-profiles-v040",
+            "003-build-man-skill",
+            "004-command-demos-and-dep-onboarding",
+        ):
             spec_dir = REPO_ROOT / "specs" / spec_name
             spec_md = spec_dir / "spec.md"
             tasks_md = spec_dir / "tasks.md"

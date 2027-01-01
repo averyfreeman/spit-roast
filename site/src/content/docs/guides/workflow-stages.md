@@ -15,7 +15,7 @@ Spit-Roast keeps your harness menu focused by exposing only **5 user-facing skil
 6. **`add-docstrings`** — Apply bounded, reviewable docstrings following the confirmed profile while preserving valuable handwritten comments and directives.
 7. **`build-docs`** — Build or improve an Astro Starlight site that integrates each profile's native `doc_generators` alongside hand-authored guides.
 8. **`build-man` (CLI / terminal repos)** — Run read-only host discovery (`mandoc` vs. `man-db`), load only the matching gated resource under `skills/build-man/resources/`, author portable `mdoc(7)` (or preserve existing manpage formats), and lint cleanly.
-9. **`record-demos` (optional)** — Capture deterministic fixture-backed asciinema `.cast` recordings with PNG posters when a terminal walkthrough teaches better than prose.
+9. **`record-demos` (optional)** — Capture deterministic fixture-backed asciinema `.cast` recordings with PNG posters. For terminal/CLI applications, load `skills/record-demos/resources/terminal-app-command-demos.md` to merge demos into the unified Command Reference page (compact resizable demo on the left, written command + sub-arguments on the right) instead of a separate Demos section.
 10. **`publish-pages` (separate approval)** — Create or verify a least-privilege GitHub Actions workflow, build locally first, and publish the Pages artifact.
 11. **`verify-site` (optional, advisory)** — Run host browser checks at desktop and narrow viewports; browser unavailability is reported honestly and never blocks core work.
 

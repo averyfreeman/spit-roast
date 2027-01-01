@@ -33,7 +33,7 @@ Repository Root Tooling (outside distributable package per ADR 0001)
 | Pi extension shim | `plugins/spit-roast/extensions/spit-roast-pi.ts` | Registers `/spit-roast-info` in Pi Coder. |
 | Governance & ADRs | `CONTEXT.md`, `AGENTS.md`, `architecture-contract.yaml`, `docs/adr/`, `specs/` | Durable project vocabulary, ADRs `0001`–`0007`, and feature specs. |
 | Spec test suite | `tests/test_spit_roast_spec.py` | Zero-dependency Python `unittest` contract and boundary verification. |
-| Reference generator & site | `scripts/gen_docs_reference.py`, `site/`, `.github/workflows/pages.yml` | Extracts live plugin metadata into Starlight pages and deploys to GitHub Pages. |
+| Reference generator, onboarding & site | `scripts/gen_docs_reference.py`, `scripts/install-deps.sh`, `site/`, `.github/workflows/pages.yml` | Extracts live plugin metadata into Starlight pages, onboards optional workstation dependencies by tier, and deploys to GitHub Pages. |
 
 ## Verification seams
 

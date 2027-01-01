@@ -19,6 +19,7 @@ If no site exists, propose a site root and wait for explicit approval before cre
 
 - Lead with a clear custom landing page that explains the project quickly.
 - Organize navigation into user/getting-started guides, generated language reference(s), examples/demos, and maintenance/contribution notes.
+- **Terminal / CLI applications:** Do not isolate demos on a separate page; merge them into a unified Command Reference page (compact resizable demo player on the left, written command + sub-argument definitions on the right) using [terminal-app-command-demos.md](../record-demos/resources/terminal-app-command-demos.md).
 - Distinguish generated API reference pages from hand-authored guides and link back to source definitions. Avoid hand-duplicating full API signatures when a profile's `doc_generators` tool can generate or link them.
 - Ensure narrow-screen readability, keyboard navigation, logical heading order, visible focus states, descriptive link text, alt text for posters/stills, stable code blocks, and a clear link back to the repository.
 
