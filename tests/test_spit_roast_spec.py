@@ -530,7 +530,7 @@ class TestRecordDemosCommandLayoutAndOnboarding(unittest.TestCase):
 
 
 class TestReleaseV070Consistency(unittest.TestCase):
-    EXPECTED_VERSION = "0.7.0"
+    EXPECTED_VERSION = "0.7.1"
 
     def test_version_parity_across_manifests_docs_and_pi_shim(self) -> None:
         for manifest_path in (

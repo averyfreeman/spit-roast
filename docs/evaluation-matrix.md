@@ -1,6 +1,6 @@
 # Evaluation matrix
 
-This matrix is the local evaluation outline for the skills-first `v0.7.0` package. It is intentionally a test plan, not an implementation script.
+This matrix is the local evaluation outline for the skills-first `v0.7.1` package. It is intentionally a test plan, not an implementation script.
 
 ## Direct prompts
 

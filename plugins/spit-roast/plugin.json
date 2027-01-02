@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "spit-roast",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Spit-Roasted Project Documentation: polyglot source-level docstrings with dynamic language profiles, Unix man pages, and GitHub Pages-ready docs sites.",
   "author": {
     "name": "Avery Freeman",
